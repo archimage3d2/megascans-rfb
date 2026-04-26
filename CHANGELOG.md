@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.1.1] — 2025
+
+### Fixed
+
+- Double registration error (`already registered as a subclass 'MegascansRfBProperties'`)
+  when loaded as an installed add-on. Auto-register call in `megascans_renderman_setup.py`
+  is now guarded by `if __name__ == "__main__"` so it only fires when run directly
+  from the Scripting editor, not when imported by `__init__.py`.
+
+---
+
 ## [0.1.0] — 2025
 
 ### Initial release
