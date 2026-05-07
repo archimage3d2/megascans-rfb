@@ -1,0 +1,37 @@
+name: Build Release Zip
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build addon zip
+        run: |
+          mkdir -p dist
+          zip -r dist/megascans_rfb.zip \
+            __init__.py \
+            megascans_renderman_setup.py \
+            README.md \
+            LICENSE \
+            CHANGELOG.md
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: megascans_rfb
+          path: dist/megascans_rfb.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/megascans_rfb.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

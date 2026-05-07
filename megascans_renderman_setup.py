@@ -972,12 +972,10 @@ def unregister():
         del bpy.types.Scene.megascans_rfb
 
 
-# Auto-unregister previous version when script is re-run in
-# the Scripting editor. When loaded as an installed add-on,
-# Blender calls register() via __init__.py instead.
-if __name__ == "__main__":
-    try:
-        unregister()
-    except Exception:
-        pass
-    register()
+# Auto-unregister previous version when script is re-run
+try:
+    unregister()
+except Exception:
+    pass
+
+register()

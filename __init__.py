@@ -9,13 +9,13 @@ Tested against:
   - RenderMan for Blender (RfB) 26.x
   - Megascans surface assets from Fab / Bridge
 
-Author: Mark Wheeler (archimage3d2) — Melbourne ACM SIGGRAPH
+Author: Miste (archimage3d2) — Melbourne ACM SIGGRAPH
 License: MIT
 """
 
 bl_info = {
     "name":        "Megascans → RenderMan (LaMa)",
-    "author":      "Mark Wheeler",
+    "author":      "Miste",
     "version":     (0, 1, 0),
     "blender":     (4, 0, 0),
     "location":    "3D Viewport → N-panel → Megascans RfB",
